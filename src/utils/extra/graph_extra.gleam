@@ -220,7 +220,9 @@ fn has_edges(graph: Graph(d, n, l)) -> Bool {
 /// A maximal clique is a group of nodes where all nodes are connected to each
 /// other in the graph.
 ///
-pub fn maximal_cliques(graph: Graph(direction, label, value)) -> List(Set(Int)) {
+pub fn maximal_cliques(
+  graph: Graph(direction, label, value),
+) -> List(Set(Int)) {
   let unexplored =
     graph.nodes(graph)
     |> list.map(fn(node) { node.id })

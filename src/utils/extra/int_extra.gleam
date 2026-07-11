@@ -43,7 +43,7 @@ pub fn numbers(sized digits: Int) -> List(Int) {
     digits -> {
       let start = power(10, digits - 1)
       let end = power(10, digits) - 1
-      list.range(start, end)
+      int.range(end, start - 1, [], list.prepend)
     }
   }
 }

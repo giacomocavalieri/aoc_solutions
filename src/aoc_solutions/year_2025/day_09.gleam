@@ -60,8 +60,8 @@ fn intersects(rectangle: Rectangle, with other: Rectangle) -> Bool {
   //       s.left ├───────────────┤ s.right
   //
   //                            ┬  s.top
-  //      r.top    ┌──────┐    │
-  //      r.bottom └──────┘    │
+  //      r.top    ┌──────┐     │
+  //      r.bottom └──────┘     │
   //                            ┴  s.bottom
   //
 

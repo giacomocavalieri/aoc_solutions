@@ -1,3 +1,4 @@
+import gleam/int
 import gleam/list
 import utils/extra/int_extra
 
@@ -16,7 +17,7 @@ pub fn count_digits_test() {
 pub fn numbers_test() {
   assert int_extra.numbers(sized: 0) == []
   assert int_extra.numbers(sized: 1) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-  assert int_extra.numbers(sized: 2) == list.range(10, 99)
+  assert int_extra.numbers(sized: 2) == int.range(99, 9, [], list.prepend)
 }
 
 pub fn repeat_test() {

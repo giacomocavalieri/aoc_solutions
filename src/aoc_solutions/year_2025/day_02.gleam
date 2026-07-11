@@ -43,10 +43,20 @@ fn all_invalid_ids(
   to max: Int,
   with invalid_ids_sized: fn(Int) -> List(Int),
 ) -> List(Int) {
-  list.range(int_extra.count_digits(min), int_extra.count_digits(max))
-  |> list.filter(keeping: fn(chunk_digits) { chunk_digits >= 2 })
-  |> list.flat_map(invalid_ids_sized)
-  |> list.filter(fn(id) { min <= id && id <= max })
+  int.range(
+    int_extra.count_digits(max),
+    int_extra.count_digits(min) - 1,
+    [],
+    fn(acc, chunk_digits) {
+      case chunk_digits >= 2 {
+        True ->
+          invalid_ids_sized(chunk_digits)
+          |> list.filter(fn(id) { min <= id && id <= max })
+          |> list.append(acc)
+        _ -> acc
+      }
+    },
+  )
 }
 
 fn invalid_ids_part_a(sized digits: Int) -> List(Int) {
@@ -59,11 +69,15 @@ fn invalid_ids_part_a(sized digits: Int) -> List(Int) {
 }
 
 fn invalid_ids_part_b(sized digits: Int) -> List(Int) {
-  list.range(1, digits / 2)
-  |> list.filter(fn(chunk_digits) { digits % chunk_digits == 0 })
-  |> list.flat_map(fn(chunk_digits) {
-    int_extra.numbers(sized: chunk_digits)
-    |> list.map(with: int_extra.repeat(_, times: digits / chunk_digits))
+  int.range(digits / 2, 0, [], fn(acc, chunk_digits) {
+    case digits % chunk_digits {
+      0 ->
+        int_extra.numbers(sized: chunk_digits)
+        |> list.map(with: int_extra.repeat(_, times: digits / chunk_digits))
+        |> list.append(acc)
+
+      _ -> acc
+    }
   })
 }
 

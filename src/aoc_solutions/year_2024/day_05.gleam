@@ -33,7 +33,10 @@ fn part_a(input: #(List(#(Int, Int)), List(List(Int)))) -> Int {
   }
 }
 
-fn sorted(update: List(Int), according_to rules: List(#(Int, Int))) -> List(Int) {
+fn sorted(
+  update: List(Int),
+  according_to rules: List(#(Int, Int)),
+) -> List(Int) {
   let assert Ok(sorted) =
     list.fold(rules, graph.new(), fn(rules, rule) {
       let #(from, to) = rule

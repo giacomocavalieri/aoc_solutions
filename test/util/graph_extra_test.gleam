@@ -128,9 +128,9 @@ fn insert_nodes(
   from: Int,
   to: Int,
 ) -> graph.Graph(direction, Nil, label) {
-  list.range(from, to)
-  |> list.map(Node(_, Nil))
-  |> list.fold(from: graph, with: graph.insert_node)
+  int.range(to, from - 1, graph, fn(graph, id) {
+    graph.insert_node(graph, Node(id, Nil))
+  })
 }
 
 fn sort_ids(ids: List(List(Int))) -> List(List(Int)) {

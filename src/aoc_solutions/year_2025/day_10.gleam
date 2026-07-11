@@ -113,8 +113,7 @@ fn solve(machine: Machine) -> Int {
   let assert Ok(steps) =
     list.map(free_buttons, fn(pair) {
       let #(index, upper_bound) = pair
-      list.range(0, upper_bound)
-      |> list.map(fn(value) { #(index, value) })
+      int.range(upper_bound, -1, [], fn(acc, value) { [#(index, value), ..acc] })
     })
     |> list_extra.cross_product
     |> list.map(dict.from_list)

@@ -27,7 +27,9 @@ fn part_a(network: Graph(Undirected, String, Nil)) -> Int {
   |> set.size
 }
 
-fn groups_of_three(in network: Graph(Undirected, String, Nil)) -> Set(List(Int)) {
+fn groups_of_three(
+  in network: Graph(Undirected, String, Nil),
+) -> Set(List(Int)) {
   use groups, node <- list.fold(graph.nodes(network), set.new())
   let assert Ok(context) = graph.get_context(network, node.id)
 
