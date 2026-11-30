@@ -1,10 +1,10 @@
 import advent
+import gleam/int
 import gleam/list
 import gleam/option
 import gleam/string
 import graph.{Node}
 import utils/extra/graph_extra
-import utils/extra/int_extra
 import utils/extra/list_extra
 
 pub fn day() {
@@ -73,7 +73,9 @@ fn parse(input: String) -> #(List(#(Int, Int)), List(List(Int))) {
 fn parse_rules(lines: String) -> List(#(Int, Int)) {
   list.map(string.split(lines, on: "\n"), fn(rule) {
     let assert [before, after] = string.split(rule, on: "|")
-    #(int_extra.expect(before), int_extra.expect(after))
+    let assert Ok(before) = int.parse(before)
+    let assert Ok(after) = int.parse(after)
+    #(before, after)
   })
 }
 
@@ -81,6 +83,9 @@ fn parse_updates(lines: String) -> List(List(Int)) {
   string.split(lines, on: "\n")
   |> list.map(fn(line) {
     string.split(line, on: ",")
-    |> list.map(int_extra.expect)
+    |> list.map(fn(number) {
+      let assert Ok(number) = int.parse(number)
+      number
+    })
   })
 }

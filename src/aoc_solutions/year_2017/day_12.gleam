@@ -1,11 +1,11 @@
 import advent
+import gleam/int
 import gleam/list
 import gleam/option
 import gleam/set
 import gleam/string
 import graph.{type Graph, type Undirected, Node}
 import utils/extra/graph_extra
-import utils/extra/int_extra
 
 pub fn day() {
   advent.Day(
@@ -39,11 +39,14 @@ fn parse(string: String) -> Graph(Undirected, Nil, Nil) {
   use graph, line <- list.fold(over: lines, from: graph.new())
   let assert [program, programs] = string.split(line, on: " <-> ") as "no"
 
-  let program = int_extra.expect(program)
+  let assert Ok(program) = int.parse(program)
   let graph = graph_extra.insert_node_if_missing(graph, Node(program, Nil))
 
   string.split(programs, on: ", ")
-  |> list.map(int_extra.expect)
+  |> list.map(fn(number) {
+    let assert Ok(number) = int.parse(number)
+    number
+  })
   |> list.fold(graph, fn(graph, reached) {
     graph.insert_undirected_edge(graph, Nil, between: program, and: reached)
   })

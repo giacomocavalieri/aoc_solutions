@@ -81,6 +81,9 @@ fn parse(input: String) -> List(List(Int)) {
   |> string.split(on: "\n")
   |> list.map(fn(line) {
     string.to_graphemes(line)
-    |> list.map(int_extra.expect)
+    |> list.map(fn(digit) {
+      let assert Ok(digit) = int.parse(digit)
+      digit
+    })
   })
 }

@@ -3,7 +3,6 @@ import gleam/int
 import gleam/list
 import gleam/option
 import gleam/string
-import utils/extra/int_extra
 import utils/structures/disjoint_set.{type DisjointSet}
 
 pub fn day() {
@@ -86,9 +85,9 @@ fn parse(string: String) -> List(Box) {
   |> string.split(on: "\n")
   |> list.map(fn(line) {
     let assert [x, y, z] = string.split(line, on: ",")
-    let x = int_extra.expect(x)
-    let y = int_extra.expect(y)
-    let z = int_extra.expect(z)
+    let assert Ok(x) = int.parse(x)
+    let assert Ok(y) = int.parse(y)
+    let assert Ok(z) = int.parse(z)
     Box(x:, y:, z:)
   })
 }

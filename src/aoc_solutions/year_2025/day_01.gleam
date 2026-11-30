@@ -1,8 +1,8 @@
 import advent
+import gleam/int
 import gleam/list
 import gleam/option
 import gleam/string
-import utils/extra/int_extra
 
 pub fn day() {
   advent.Day(
@@ -70,8 +70,14 @@ fn parse(input: String) -> List(Rotation) {
   |> string.split(on: "\n")
   |> list.map(fn(line) {
     case line {
-      "L" <> number -> Left(int_extra.expect(number))
-      "R" <> number -> Right(int_extra.expect(number))
+      "L" <> number -> {
+        let assert Ok(number) = int.parse(number)
+        Left(number)
+      }
+      "R" <> number -> {
+        let assert Ok(number) = int.parse(number)
+        Right(number)
+      }
       _ -> panic
     }
   })

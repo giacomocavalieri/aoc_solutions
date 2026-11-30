@@ -3,7 +3,6 @@ import gleam/int
 import gleam/list
 import gleam/option
 import gleam/string
-import utils/extra/int_extra
 
 pub fn day() {
   advent.Day(
@@ -51,9 +50,14 @@ fn parse_line_loop(line: String, acc: List(Int)) -> List(Int) {
     "" -> list.reverse(acc)
     line ->
       case string.split_once(line, on: " ") {
-        Ok(#(number, rest)) ->
-          parse_line_loop(rest, [int_extra.expect(number), ..acc])
-        Error(_) -> list.reverse([int_extra.expect(line), ..acc])
+        Ok(#(number, rest)) -> {
+          let assert Ok(number) = int.parse(number)
+          parse_line_loop(rest, [number, ..acc])
+        }
+        Error(_) -> {
+          let assert Ok(number) = int.parse(line)
+          list.reverse([number, ..acc])
+        }
       }
   }
 }
@@ -69,7 +73,8 @@ fn part_b(input: String) -> Int {
 }
 
 fn solve_loop(first: String, rest: List(String), sum: Int) -> Int {
-  let parsed = string.drop_end(first, 1) |> string.trim_end |> int_extra.expect
+  let assert Ok(parsed) =
+    string.drop_end(first, 1) |> string.trim_end |> int.parse
   case string.ends_with(first, "+") {
     True -> solve_group_loop(rest, Plus, parsed, sum)
     False -> solve_group_loop(rest, Times, parsed, sum)
@@ -85,9 +90,10 @@ fn solve_group_loop(
   case numbers {
     ["", number, ..numbers] -> solve_loop(number, numbers, sum + group)
     [number, ..numbers] -> {
+      let assert Ok(number) = int.parse(number)
       let group = case operation {
-        Plus -> group + int_extra.expect(number)
-        Times -> group * int_extra.expect(number)
+        Plus -> group + number
+        Times -> group * number
       }
       solve_group_loop(numbers, operation, group, sum)
     }

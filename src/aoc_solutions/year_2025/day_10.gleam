@@ -7,7 +7,6 @@ import gleam/list
 import gleam/option.{Some}
 import gleam/set.{type Set}
 import gleam/string
-import utils/extra/int_extra
 import utils/extra/list_extra
 import utils/structures/matrix
 import utils/structures/pairing_heap.{type PairingHeap}
@@ -171,13 +170,19 @@ fn parse_machine(line: String) -> Machine {
       string.drop_start(button, 1)
       |> string.drop_end(1)
       |> string.split(",")
-      |> list.map(int_extra.expect)
+      |> list.map(fn(number) {
+        let assert Ok(number) = int.parse(number)
+        number
+      })
     })
 
   let joltage_requirements =
     string.drop_end(joltage_requirements, 1)
     |> string.split(on: ",")
-    |> list.map(int_extra.expect)
+    |> list.map(fn(number) {
+      let assert Ok(number) = int.parse(number)
+      number
+    })
 
   Machine(indicator_lights:, buttons:, joltage_requirements:)
 }

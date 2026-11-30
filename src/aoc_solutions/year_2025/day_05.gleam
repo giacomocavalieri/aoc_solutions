@@ -4,7 +4,6 @@ import gleam/list
 import gleam/option
 import gleam/order.{type Order}
 import gleam/string
-import utils/extra/int_extra
 
 pub fn day() {
   advent.Day(
@@ -51,13 +50,18 @@ fn parse(input: String) -> #(List(Range), List(Int)) {
     reduce_ranges(
       list.map(string.split(ranges, "\n"), fn(str) {
         let assert [from, to] = string.split(str, "-")
-        Range(from: int_extra.expect(from), to: int_extra.expect(to))
+        let assert Ok(from) = int.parse(from)
+        let assert Ok(to) = int.parse(to)
+        Range(from:, to:)
       }),
     )
 
   let ingredients =
     string.split(ingredients, on: "\n")
-    |> list.map(int_extra.expect)
+    |> list.map(fn(number) {
+      let assert Ok(number) = int.parse(number)
+      number
+    })
 
   #(ranges, ingredients)
 }

@@ -3,7 +3,6 @@ import gleam/int
 import gleam/list
 import gleam/option
 import gleam/string
-import utils/extra/int_extra
 import utils/extra/list_extra
 import utils/point.{type Point, Point}
 
@@ -103,6 +102,8 @@ fn parse(input: String) -> List(Point) {
   |> string.split(on: "\n")
   |> list.map(fn(line) {
     let assert [x, y] = string.split(line, on: ",")
-    Point(x: int_extra.expect(x), y: int_extra.expect(y))
+    let assert Ok(x) = int.parse(x)
+    let assert Ok(y) = int.parse(y)
+    Point(x:, y:)
   })
 }
