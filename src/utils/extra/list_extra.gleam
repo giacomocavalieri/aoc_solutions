@@ -121,3 +121,29 @@ pub fn max(list: List(a), by compare: fn(a, a) -> Order) -> Result(a, Nil) {
     }
   })
 }
+
+/// This will go over each item paired with every successive item in the given
+/// list.
+/// For example:
+///
+/// ```gleam
+/// fold_successive_pairs([1, 2, 3, 4], _, _)
+/// // goes over:
+/// // #(1, 2), #(1, 3), #(1, 4),
+/// // #(2, 3), #(2, 4),
+/// // #(3, 4)
+/// ```
+///
+pub fn fold_successive_pairs(
+  list: List(item),
+  acc: acc,
+  fun: fn(acc, item, item) -> acc,
+) {
+  case list {
+    [] -> acc
+    [first, ..rest] -> {
+      let acc = list.fold(rest, acc, fn(acc, next) { fun(acc, first, next) })
+      fold_successive_pairs(rest, acc, fun)
+    }
+  }
+}
