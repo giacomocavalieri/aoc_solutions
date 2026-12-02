@@ -1,4 +1,5 @@
 import gleam/int
+import gleam/list
 import gleam/order.{Eq, Gt, Lt}
 import utils/extra/list_extra
 
@@ -40,4 +41,12 @@ pub fn cross_product_test() {
       [3, 6, 7],
       [3, 6, 8],
     ]
+}
+
+pub fn fold_successive_pairs_test() {
+  assert [#(1, 2), #(1, 3), #(1, 4), #(2, 3), #(2, 4), #(3, 4)]
+    == list_extra.fold_successive_pairs([1, 2, 3, 4], [], fn(acc, a, b) {
+      [#(a, b), ..acc]
+    })
+    |> list.reverse
 }
