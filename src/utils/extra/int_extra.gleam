@@ -97,3 +97,38 @@ fn repeat_loop(number: Int, digits: Int, acc: Int, times: Int) -> Int {
 pub fn from_digits(digits: List(Int)) -> Int {
   list.fold(over: digits, from: 0, with: fn(n, digit) { n * 10 + digit })
 }
+
+/// Turns a number into another one with its octal digits.
+///
+/// ```gleam
+/// assert to_octal(8) == 10
+/// assert to_octal(16) == 20
+/// assert to_octal(11) == 13
+/// ```
+///
+pub fn to_octal(number: Int) -> Int {
+  case number / 8 {
+    0 -> number
+    remaining -> 10 * to_octal(remaining) + number % 8
+  }
+}
+
+/// Replaces all occurrences of a digit with another one in a number.
+///
+/// ```gleam
+/// assert replace(in: 1231, digit: 1, with: 9) == 9239
+/// ```
+///
+pub fn replace(in number: Int, digit digit: Int, with replacement: Int) -> Int {
+  case number < 10 {
+    True if number == digit -> replacement
+    True -> number
+    False -> {
+      let replaced = replace(in: number / 10, digit:, with: replacement)
+      case number % 10 {
+        last_digit if last_digit == digit -> 10 * replaced + replacement
+        last_digit -> 10 * replaced + last_digit
+      }
+    }
+  }
+}
