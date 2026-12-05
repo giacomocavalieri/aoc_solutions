@@ -31,3 +31,16 @@ pub fn from_digits_test() {
   assert int_extra.from_digits([1]) == 1
   assert int_extra.from_digits([1, 2, 3]) == 123
 }
+
+pub fn replace_digit_test() {
+  assert int_extra.replace(in: 1231, digit: 1, with: 9) == 9239
+  assert int_extra.replace(in: 111, digit: 2, with: 9) == 111
+  assert int_extra.replace(in: 1020, digit: 2, with: 6) == 1060
+}
+
+pub fn octal_test() {
+  assert int_extra.to_octal(11) == 13
+  assert int_extra.to_octal(16) == 20
+  assert int_extra.to_octal(8) == 10
+  assert int_extra.to_octal(5) == 5
+}
