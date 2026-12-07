@@ -22,3 +22,11 @@ pub fn neighbours(of point: Point) -> List(Point) {
     Point(x + 1, y + 1),
   ]
 }
+
+pub fn middle_point(one: Point, other: Point) -> Point {
+  Point(x: { one.x + other.x } / 2, y: { one.y + other.y } / 2)
+}
+
+pub fn translate(one: Point, by other: Point) -> Point {
+  Point(x: one.x + other.x, y: one.y + other.y)
+}

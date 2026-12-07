@@ -197,17 +197,6 @@ fn index_of_next_pivot_row(
   }
 }
 
-pub fn swap_rows(matrix: Matrix, i: Int, j: Int) -> Matrix {
-  case i == j || i > matrix.rows || j > matrix.rows || i <= 0 || j <= 0 {
-    True -> matrix
-    False ->
-      case i < j {
-        True -> unsafe_swap_rows(matrix, i - 1, j - 1)
-        False -> unsafe_swap_rows(matrix, j - 1, i - 1)
-      }
-  }
-}
-
 fn unsafe_swap_rows(matrix: Matrix, i: Int, j: Int) -> Matrix {
   let Matrix(data:, rows: _, columns:) = matrix
 
