@@ -7,12 +7,14 @@ import aoc_solutions/year_2026/day_05
 import aoc_solutions/year_2026/day_06
 import aoc_solutions/year_2026/day_07
 import aoc_solutions/year_2026/day_08
+import aoc_solutions/year_2026/day_09
 import utils/advent_util
 
 pub fn main() -> Nil {
   advent.year(2026)
   |> advent_util.download_if_token
   |> advent.timed
+  |> advent.sequential
   |> advent.add_day(day_01.day())
   |> advent.add_day(day_02.day())
   |> advent.add_day(day_03.day())
@@ -21,6 +23,7 @@ pub fn main() -> Nil {
   |> advent.add_day(day_06.day())
   |> advent.add_day(day_07.day())
   |> advent.add_day(day_08.day())
+  |> advent.add_day(day_09.day())
   |> advent.add_padding_days(up_to: 12)
   |> advent.run
 }

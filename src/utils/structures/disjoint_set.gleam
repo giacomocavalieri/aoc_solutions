@@ -57,12 +57,12 @@ pub fn merge(in set: DisjointSet(a), one x: a, and y: a) {
       True -> DisjointSet(parents:)
       False ->
         case size_x < size_y {
-          False -> {
+          False ->
             parents
             |> dict.insert(x, Child(parent: y))
             |> dict.insert(y, Root(size: size_x + size_y))
             |> DisjointSet
-          }
+
           True ->
             parents
             |> dict.insert(y, Child(parent: x))
