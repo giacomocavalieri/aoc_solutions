@@ -23,6 +23,16 @@ pub fn neighbours(of point: Point) -> List(Point) {
   ]
 }
 
+pub fn orthogonal_neighbours(of point: Point) -> List(Point) {
+  let Point(x:, y:) = point
+  [
+    Point(x, y - 1),
+    Point(x, y + 1),
+    Point(x - 1, y),
+    Point(x + 1, y),
+  ]
+}
+
 pub fn middle_point(one: Point, other: Point) -> Point {
   Point(x: { one.x + other.x } / 2, y: { one.y + other.y } / 2)
 }
